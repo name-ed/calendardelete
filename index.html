@@ -9,24 +9,34 @@
   <link rel="shortcut icon" href="https://raw.githubusercontent.com/name-ed/calendar/refs/heads/main/favicon7.ico">
   <style>
     :root{--bg:#f5f7fb;--panel:#fff;--text:#0f172a;--muted:#6b7280;--primary:#2563eb;--accent:#06b6d4;--border:#e5e7eb;--subtle:#f3f4f6;--ok:#16a34a;--orange:#f59e0b}
-    *{box-sizing:border-box} body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:var(--text)}
-    a{color:var(--primary);text-decoration:none} a:hover{text-decoration:underline}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:var(--text)}
+    a{color:var(--primary);text-decoration:none}
+    a:hover{text-decoration:underline}
     .container{max-width:1400px;margin:24px auto;padding:0 16px}
     .header{display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
     .title{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:.2px;margin-right:auto}
-    .controls{display:flex;gap:10px;align-items:center}
-    @media (max-width:820px){.controls{flex-wrap:wrap}}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    @media (max-width:820px){
+      .controls{flex-wrap:wrap;justify-content:flex-start}
+    }
     .btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:0;height:40px;padding:0 14px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap}
     .btn.secondary{background:var(--subtle);color:var(--text);border:1px solid var(--border)}
-    .layout{display:grid;grid-template-columns:auto 1fr 1fr;gap:18px;align-items:stretch}@media(max-width:1100px){.layout{grid-template-columns:1fr}}
+    .layout{display:grid;grid-template-columns:auto 1fr 1fr;gap:18px;align-items:stretch}
+    @media(max-width:1100px){.layout{grid-template-columns:1fr}}
     
     .calendar{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06);width:fit-content;max-width:340px}
-    .cal-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--border)} .cal-head h3{margin:0;font-size:14px;font-weight:800}
-    .nav{display:flex;gap:8px}.icon-btn{background:#fff;border:1px solid var(--border);color:#1f2937;border-radius:10px;padding:6px 8px;cursor:pointer;height:34px}
+    .cal-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--border)}
+    .cal-head h3{margin:0;font-size:14px;font-weight:800}
+    .nav{display:flex;gap:8px}
+    .icon-btn{background:#fff;border:1px solid var(--border);color:#1f2937;border-radius:10px;padding:6px 8px;cursor:pointer;height:34px}
     .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;font-size:11px;color:#6b7280}
     .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 8px 10px}
     .day{aspect-ratio:0.8/1;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;position:relative}
-    .day:hover{outline:2px solid var(--border)} .day.muted{color:#9ca3af;background:#f9fafb} .day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)} .day.selected{outline:2px solid var(--primary)}
+    .day:hover{outline:2px solid var(--border)}
+    .day.muted{color:#9ca3af;background:#f9fafb}
+    .day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+    .day.selected{outline:2px solid var(--primary)}
     .dot{position:absolute;bottom:3px;width:5px;height:5px;border-radius:999px;background:var(--ok)}
     .event-icon{width:24px;height:24px;border-radius:6px;object-fit:contain;margin-right:8px;vertical-align:middle}
     .panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.06);overflow-y:auto}
@@ -39,7 +49,10 @@
     .event{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:#fff}
     .event-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .badge{font-size:11px;line-height:1;padding:6px 8px;border-radius:999px;border:1px solid var(--border);background:var(--subtle);white-space:nowrap}
-    .badge.exchange.spot{background:#ecfdf5;color:#065f46;border-color:#bbf7d0}.badge.exchange.futures{background:#fef2f2;color:#7f1d1d;border-color:#fecaca}.badge.exchange.alpha{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}.badge.exchange.alpha\+spot\+futures,.badge.exchange.alpha\+futures,.badge.exchange.spot\+futures{background:#f0fdf4;color:#14532d;border-color:#bbf7d0}
+    .badge.exchange.spot{background:#ecfdf5;color:#065f46;border-color:#bbf7d0}
+    .badge.exchange.futures{background:#fef2f2;color:#7f1d1d;border-color:#fecaca}
+    .badge.exchange.alpha{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}
+    .badge.exchange.alpha\+spot\+futures,.badge.exchange.alpha\+futures,.badge.exchange.spot\+futures{background:#f0fdf4;color:#14532d;border-color:#bbf7d0}
     .empty{color:#6b7280;font-style:italic;padding:12px;text-align:center;border:1px dashed var(--border);border-radius:12px}
     .hidden{display:none}
     .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px 0;overflow-y:auto}
@@ -47,7 +60,8 @@
     .modal header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
     .modal h4{margin:0;font-size:18px;font-weight:800}
     .modal .body{padding:14px;display:grid;gap:10px;overflow-y:auto;flex:1}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:720px){.row{grid-template-columns:1fr}}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:720px){.row{grid-template-columns:1fr}}
     .modal input,.modal select,.modal textarea{width:100%;padding:12px;background:#fff;border:1px solid var(--border);border-radius:10px;color:var(--text)}
     .modal textarea{resize:vertical;min-height:150px}
     .modal footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 14px;border-top:1px solid var(--border)}
@@ -125,6 +139,16 @@
       border:1px solid var(--border);
       border-radius:6px;
       background:#f9fafb;
+    }
+
+    /* Адаптація дропдаунів під мобільні */
+    @media (max-width:600px){
+      .referrals-list,
+      .settings-panel{
+        left:0;
+        right:auto;
+        width:calc(100vw - 32px);
+      }
     }
   </style>
 </head>
@@ -250,7 +274,6 @@
                 <div class="referral-link">freedom24.com</div>
               </div>
             </a>
-
           </div>
         </div>
 
@@ -277,7 +300,9 @@
             <button class="icon-btn" id="nextMonth">▶</button>
           </div>
         </div>
-        <div class="week"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div></div>
+        <div class="week">
+          <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
+        </div>
         <div id="daysGrid" class="grid"></div>
         <div class="info-block">
           <h4>CryptoWay P2P — це:</h4>
@@ -286,7 +311,11 @@
             <li>чесний курс (більша сума — кращий курс)</li>
             <li>робота тільки через CEX: Binance, Bybit, MEXC, OKX</li>
           </ul>
-          <div class="contacts">📲 Напиши мерчантам: <a href="https://t.me/Enzigo2" target="_blank" rel="noopener">@Enzigo2</a> | <a href="https://t.me/Gantoss" target="_blank" rel="noopener">@Gantoss</a></div>
+          <div class="contacts">
+            📲 Напиши мерчантам:
+            <a href="https://t.me/Enzigo2" target="_blank" rel="noopener">@Enzigo2</a> |
+            <a href="https://t.me/Gantoss" target="_blank" rel="noopener">@Gantoss</a>
+          </div>
           <div class="premium-note">💎 Для підписників CryptoWayPremium — бонуси та знижки.</div>
         </div>
       </section>
@@ -303,6 +332,7 @@
       </section>
     </div>
   </div>
+
   <footer class="footer">
     <div class="footer-content">
       <span class="footer-brand">CryptoWay 2025</span>
@@ -335,11 +365,20 @@
       <div class="body">
         <div class="row">
           <input id="f_title" placeholder="Назва *" />
-          <div><input id="f_date" type="date" required /><div class="small">Дата обов'язкова</div></div>
+          <div>
+            <input id="f_date" type="date" required />
+            <div class="small">Дата обов'язкова</div>
+          </div>
         </div>
         <div class="row">
-          <div><input id="f_time" type="time" /><div class="small">Час необов'язковий</div></div>
-          <div><input id="f_end_date" type="date" /><div class="small">Дата закінчення (опціонально)</div></div>
+          <div>
+            <input id="f_time" type="time" />
+            <div class="small">Час необов'язковий</div>
+          </div>
+          <div>
+            <input id="f_end_date" type="date" />
+            <div class="small">Дата закінчення (опціонально)</div>
+          </div>
         </div>
         <textarea id="f_desc" rows="10" placeholder="Опис"></textarea>
         <div class="row">
@@ -357,7 +396,9 @@
             <option value="">-- Без іконки --</option>
           </select>
           <div>
-            <label style="font-weight:600;margin-bottom:8px;display:block">Оберіть біржі та вкажіть час початку (опціонально)</label>
+            <label style="font-weight:600;margin-bottom:8px;display:block">
+              Оберіть біржі та вкажіть час початку (опціонально)
+            </label>
             <div id="exchangesContainer" class="exchanges-section"></div>
             <div class="small">Для кожної біржі можна вказати свій час початку</div>
           </div>
@@ -379,13 +420,23 @@
       </footer>
     </div>
   </div>
+
   <div id="toast" class="toast"></div>
+
   <script>
   (function(){
     "use strict";
     const $ = (s) => document.querySelector(s);
-    const escapeHtml = (s)=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
-    const formatMarket = (m) => { const found = MARKETS.find(mk => mk.key === m); return found ? found.label : m; };
+    const escapeHtml = (s)=>String(s)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;')
+      .replaceAll("'","&#39;");
+    const formatMarket = (m) => {
+      const found = MARKETS.find(mk => mk.key === m);
+      return found ? found.label : m;
+    };
     
     let TAGS = [], EXCHANGES = [], MARKETS = [], sampleEvents = [];
     const PLATFORM_ICONS = [
@@ -415,6 +466,7 @@
       {"name": "BAlpha", "url": "https://uainvest.com.ua/images/platforms/balpha.png"},
       {"name": "Hotcoin", "url": "https://uainvest.com.ua/images/platforms/hotcoin.png"}
     ];
+
     const state = {
       current: new Date(),
       selectedDates: [],
@@ -436,7 +488,12 @@
       renderEvents();
     };
     
-    const ymdLocal = d => {const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`;};
+    const ymdLocal = d => {
+      const y=d.getFullYear(),
+            m=String(d.getMonth()+1).padStart(2,'0'),
+            day=String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    };
     const ymdFromISO_Local = iso => iso ? ymdLocal(new Date(iso)) : null;
     const addDays = (d,n=0)=>{ const c=new Date(d); c.setDate(c.getDate()+n); return c; };
     const sameDay = (a,b)=> a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
@@ -452,22 +509,32 @@
       const prevMonthLastDate=new Date(year,month,0).getDate();
       for(let i=startOffset-1;i>=0;i--) cells.push({date:new Date(year,month-1,prevMonthLastDate-i), muted:true});
       for(let d=1; d<=lastDay.getDate(); d++) cells.push({date:new Date(year,month,d), muted:false});
-      while(cells.length<42){ const last=cells[cells.length-1].date; cells.push({date:addDays(last,1), muted:true}); }
+      while(cells.length<42){
+        const last=cells[cells.length-1].date;
+        cells.push({date:addDays(last,1), muted:true});
+      }
       
       const daysGrid=$('#daysGrid'); daysGrid.innerHTML='';
       for(const {date,muted} of cells){
         const btn=document.createElement('button');
-        btn.className=`day ${muted?'muted':''} ${sameDay(date,new Date())?'today':''} ${isDateSelected(date)?'selected':''}`;btn.addEventListener('click',()=>toggleDate(date));
+        btn.className=`day ${muted?'muted':''} ${sameDay(date,new Date())?'today':''} ${isDateSelected(date)?'selected':''}`;
+        btn.addEventListener('click',()=>toggleDate(date));
         btn.textContent=date.getDate();
         
-        const eventsOnDate = sampleEvents.filter(e=>state.activeTypes.has(e.type)).filter(e=>{
-          const eventStart = ymdFromISO_Local(e.startISO);
-          const eventEnd = e.endISO ? ymdFromISO_Local(e.endISO) : eventStart;
-          const target = ymdLocal(date);
-          return target >= eventStart && target <= eventEnd;
-        });
+        const eventsOnDate = sampleEvents
+          .filter(e=>state.activeTypes.has(e.type))
+          .filter(e=>{
+            const eventStart = ymdFromISO_Local(e.startISO);
+            const eventEnd = e.endISO ? ymdFromISO_Local(e.endISO) : eventStart;
+            const target = ymdLocal(date);
+            return target >= eventStart && target <= eventEnd;
+          });
         
-        if(eventsOnDate.length){ const dot=document.createElement('span'); dot.className='dot'; btn.appendChild(dot); }
+        if(eventsOnDate.length){
+          const dot=document.createElement('span');
+          dot.className='dot';
+          btn.appendChild(dot);
+        }
         daysGrid.appendChild(btn);
       }
     }
@@ -485,33 +552,45 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       
-      return sampleEvents.filter(e=>state.activeTypes.has(e.type)).filter(e=>{
-        const eventStart = new Date(e.startISO);
-        const eventStartDate = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
-        return eventStartDate >= today;
-      }).sort((a,b)=>new Date(a.startISO)-new Date(b.startISO));
+      return sampleEvents
+        .filter(e=>state.activeTypes.has(e.type))
+        .filter(e=>{
+          const eventStart = new Date(e.startISO);
+          const eventStartDate = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
+          return eventStartDate >= today;
+        })
+        .sort((a,b)=>new Date(a.startISO)-new Date(b.startISO));
     }
     
     function getOngoingEvents(){
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       
-      return sampleEvents.filter(e=>state.activeTypes.has(e.type)).filter(e=>{
-        if (!e.endISO) return false;
-        
-        const eventStart = new Date(e.startISO);
-        const eventEnd = new Date(e.endISO);
-        
-        const eventStartDate = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
-        const eventEndDate = new Date(eventEnd.getFullYear(), eventEnd.getMonth(), eventEnd.getDate());
-        
-        if (eventEndDate <= eventStartDate) return false;
-        
-        return eventStartDate <= today && eventEndDate >= today;
-      }).sort((a,b)=>new Date(a.endISO)-new Date(b.endISO));
+      return sampleEvents
+        .filter(e=>state.activeTypes.has(e.type))
+        .filter(e=>{
+          if (!e.endISO) return false;
+          
+          const eventStart = new Date(e.startISO);
+          const eventEnd = new Date(e.endISO);
+          
+          const eventStartDate = new Date(eventStart.getFullYear(), eventStart.getMonth(), eventStart.getDate());
+          const eventEndDate = new Date(eventEnd.getFullYear(), eventEnd.getMonth(), eventEnd.getDate());
+          
+          if (eventEndDate <= eventStartDate) return false;
+          
+          return eventStartDate <= today && eventEndDate >= today;
+        })
+        .sort((a,b)=>new Date(a.endISO)-new Date(b.endISO));
     }
     
-    function fmtDateTime(iso){ if(!iso) return '—'; const dt=new Date(iso); return (dt.getHours()===0 && dt.getMinutes()===0) ? dt.toLocaleDateString('uk-UA',{dateStyle:'medium'}) : dt.toLocaleString('uk-UA',{dateStyle:'medium',timeStyle:'short'}); }
+    function fmtDateTime(iso){
+      if(!iso) return '—';
+      const dt=new Date(iso);
+      return (dt.getHours()===0 && dt.getMinutes()===0)
+        ? dt.toLocaleDateString('uk-UA',{dateStyle:'medium'})
+        : dt.toLocaleString('uk-UA',{dateStyle:'medium',timeStyle:'short'});
+    }
     
     function formatExchangeTimes(exchangeTimes) {
       if (!exchangeTimes) return '—';
@@ -538,7 +617,11 @@
         chip.className=`chip ${state.activeTypes.has(t.key)?'active':''}`;
         chip.innerHTML=`<span style="margin-right:6px">●</span>${t.label}`;
         chip.addEventListener('click',()=>{ 
-          state.activeTypes.has(t.key)?state.activeTypes.delete(t.key):state.activeTypes.add(t.key); 
+          if(state.activeTypes.has(t.key)){
+            state.activeTypes.delete(t.key);
+          } else {
+            state.activeTypes.add(t.key);
+          }
           renderFilters(); 
           renderCalendar(); 
           renderEvents(); 
@@ -546,7 +629,12 @@
         box.appendChild(chip);
       });
       const typeSel = $('#f_type'); typeSel.innerHTML='';
-      TAGS.forEach(t=>{ const o=document.createElement('option'); o.value=t.key; o.textContent=t.label; typeSel.appendChild(o); });
+      TAGS.forEach(t=>{
+        const o=document.createElement('option');
+        o.value=t.key;
+        o.textContent=t.label;
+        typeSel.appendChild(o);
+      });
       
       renderExchangeCheckboxes();
       renderIconSelect();
@@ -554,6 +642,7 @@
     
     function renderIconSelect() {
       const select = $('#f_icon');
+      select.innerHTML = '<option value="">-- Без іконки --</option>';
       PLATFORM_ICONS.forEach(icon => {
         const option = document.createElement('option');
         option.value = icon.url;
@@ -606,9 +695,24 @@
       const descHtml = e.description ? `<div class="event-description">${escapeHtml(e.description)}</div>` : '';
       const linkHtml = e.url ? `<a href="${e.url}" target="_blank" rel="noopener">Посилання</a>` : '';
       
-      const iconHtml = e.icon_url ? `<img src="${e.icon_url}" class="event-icon" alt="icon" onerror="this.style.display='none'">` : '';
+      const iconHtml = e.icon_url
+        ? `<img src="${e.icon_url}" class="event-icon" alt="icon" onerror="this.style.display='none'">`
+        : '';
       
-      div.innerHTML=`<div class="event-header"><strong style="font-size:16px">${iconHtml}${escapeHtml(e.title)}</strong><div class="meta"><span class="badge">${tag? tag.label : e.type}</span><span class="badge exchange ${e.market}">${formatMarket(e.market)}</span></div></div><div>${dateHtml}</div>${exchangesHtml}${premarketHtml}${descHtml}${linkHtml}`;
+      div.innerHTML = `
+        <div class="event-header">
+          <strong style="font-size:16px">${iconHtml}${escapeHtml(e.title)}</strong>
+          <div class="meta">
+            <span class="badge">${tag ? tag.label : e.type}</span>
+            <span class="badge exchange ${e.market}">${formatMarket(e.market)}</span>
+          </div>
+        </div>
+        <div>${dateHtml}</div>
+        ${exchangesHtml}
+        ${premarketHtml}
+        ${descHtml}
+        ${linkHtml}
+      `;
       return div;
     }
     
@@ -619,9 +723,11 @@
     
     function renderUpcomingEvents(){
       const events = state.showAll ? getUpcomingEvents() : getEventsForSelectedDates();
-      const title = state.showAll ? '📰 Нові події' : (state.selectedDates.length === 1 ? 
-        `📅 Події на ${state.selectedDates[0].toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}` : 
-        `📅 Події (${state.selectedDates.length} дат)`);
+      const title = state.showAll
+        ? '📰 Нові події'
+        : (state.selectedDates.length === 1 
+          ? `📅 Події на ${state.selectedDates[0].toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}`
+          : `📅 Події (${state.selectedDates.length} дат)`);
       document.querySelector('.panel h3').textContent = title;
       const eventsList=$('#upcomingEventsList'); 
       eventsList.innerHTML='';
@@ -643,12 +749,28 @@
       }
     }
     
-    $('#prevMonth').addEventListener('click',()=>{ state.current.setMonth(state.current.getMonth()-1); renderCalendar(); });
-    $('#nextMonth').addEventListener('click',()=>{ state.current.setMonth(state.current.getMonth()+1); renderCalendar(); });
+    $('#prevMonth').addEventListener('click',()=>{
+      state.current.setMonth(state.current.getMonth()-1);
+      renderCalendar();
+    });
+    $('#nextMonth').addEventListener('click',()=>{
+      state.current.setMonth(state.current.getMonth()+1);
+      renderCalendar();
+    });
     
-    const modal=$('#submitModal'), openBtn=$('#openSubmit'), closeBtn=$('#closeSubmit'), cancelBtn=$('#cancelSubmit'), toastEl=$('#toast');
+    const modal=$('#submitModal'),
+          openBtn=$('#openSubmit'),
+          closeBtn=$('#closeSubmit'),
+          cancelBtn=$('#cancelSubmit'),
+          toastEl=$('#toast');
+
     const showModal=(v=true)=>{ modal.style.display=v?'flex':'none'; };
-    const toast=(msg)=>{ toastEl.textContent=msg; toastEl.style.display='block'; setTimeout(()=>toastEl.style.display='none',3000); };
+    const toast=(msg)=>{
+      toastEl.textContent=msg;
+      toastEl.style.display='block';
+      setTimeout(()=>toastEl.style.display='none',3000);
+    };
+
     openBtn.addEventListener('click',()=>showModal(true));
     closeBtn.addEventListener('click',()=>showModal(false));
     cancelBtn.addEventListener('click',()=>showModal(false));
@@ -656,11 +778,17 @@
     modal.addEventListener('click',(e)=>{ if(e.target===modal) showModal(false); });
     
     $('#submitEvent').addEventListener('click', async ()=>{
-      const dateVal = $('#f_date').value, timeVal = $('#f_time').value;
+      const dateVal = $('#f_date').value,
+            timeVal = $('#f_time').value;
       const endDateVal = $('#f_end_date').value;
       
-      if (!dateVal){ toast('Вкажіть дату події'); return; }
-      let startISO = timeVal ? new Date(`${dateVal}T${timeVal}`).toISOString() : `${dateVal}T00:00:00`;
+      if (!dateVal){
+        toast('Вкажіть дату події');
+        return;
+      }
+      let startISO = timeVal
+        ? new Date(`${dateVal}T${timeVal}`).toISOString()
+        : `${dateVal}T00:00:00`;
       let endISO = endDateVal ? `${endDateVal}T23:59:59` : null;
       
       const exchange_times = {};
@@ -688,12 +816,22 @@
         icon_url: $('#f_icon').value.trim()
       };
       
-      if(!payload.title){ toast('Вкажіть назву події'); return; }
+      if(!payload.title){
+        toast('Вкажіть назву події');
+        return;
+      }
 
       try{
-        const res=await fetch('/calendar/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        const res=await fetch('/calendar/api/submit',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload)
+        });
         const data=await res.json().catch(()=>({}));
-        if(!res.ok||data.ok!==true){ toast('Помилка надсилання'); return; }
+        if(!res.ok || data.ok!==true){
+          toast('Помилка надсилання');
+          return;
+        }
         toast('Надіслано на модерацію ✅'); 
         showModal(false);
         $('#f_title').value = '';
@@ -712,7 +850,10 @@
           timeInput.value = '';
           timeInput.disabled = true;
         });
-      }catch(err){ console.error(err); toast('Мережева помилка'); }
+      }catch(err){
+        console.error(err);
+        toast('Мережева помилка');
+      }
     });
     
     function populateMarketSelect(){
@@ -728,13 +869,28 @@
     
     async function loadAll(){
       try{
-        const [tagsRes, evRes, exchRes, marketsRes] = await Promise.all([fetch('/calendar/api/tags'), fetch('/calendar/api/events'), fetch('/calendar/api/exchanges'), fetch('/calendar/api/markets')]);
-        if(tagsRes.ok){ TAGS = await tagsRes.json(); state.activeTypes = new Set(TAGS.map(t=>t.key)); }
+        const [tagsRes, evRes, exchRes, marketsRes] = await Promise.all([
+          fetch('/calendar/api/tags'),
+          fetch('/calendar/api/events'),
+          fetch('/calendar/api/exchanges'),
+          fetch('/calendar/api/markets')
+        ]);
+        if(tagsRes.ok){
+          TAGS = await tagsRes.json();
+          state.activeTypes = new Set(TAGS.map(t=>t.key));
+        }
         if(evRes.ok){ sampleEvents = await evRes.json(); }
         if(exchRes.ok){ EXCHANGES = await exchRes.json(); }
-        if(marketsRes.ok){ MARKETS = await marketsRes.json(); populateMarketSelect(); }
-      }catch(e){ console.warn(e); }
-      renderFilters(); renderCalendar(); renderEvents();
+        if(marketsRes.ok){
+          MARKETS = await marketsRes.json();
+          populateMarketSelect();
+        }
+      }catch(e){
+        console.warn(e);
+      }
+      renderFilters();
+      renderCalendar();
+      renderEvents();
     }
     loadAll();
     
